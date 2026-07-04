@@ -1,0 +1,64 @@
+{
+  "id": "webnode",
+  "name": "Webnode",
+  "status": "available",
+  "category": "Browser",
+  "summary": "Control a browser as a node over the DevTools protocol: whole-browser (all tabs) or a single page, depending on the debugging mode.",
+  "description": "Webnode is an external urirun connector that turns a running browser into a controllable node via the Chrome DevTools Protocol (CDP). The webnode://browser/* routes drive the whole browser (launch, list/open/close tabs, status, stop) through the --remote-debugging-port endpoint. The webnode://page/* routes drive a single page/tab (navigate, eval JS, read DOM/text, screenshot, click, type); the page is chosen by the target parameter, WEBNODE_TARGET env, or the active tab. Pure-stdlib CDP client (HTTP discovery + minimal WebSocket); no playwright/selenium. Requires a Chrome-family browser launched with remote debugging.",
+  "useCases": [
+    "Drive a whole browser (all tabs) from a URI flow via DevTools debugging.",
+    "Scope control to a single page/tab when only one page should be driven.",
+    "Navigate, evaluate JS, read DOM/text, click, type, and screenshot a page.",
+    "Use a desktop browser as a urirun webnode alongside other nodes."
+  ],
+  "flowExample": [
+    "webnode://browser/session/command/launch",
+    "webnode://page/command/navigate",
+    "webnode://page/query/screenshot"
+  ],
+  "requires": [
+    "python>=3.10",
+    "a Chrome-family browser (chrome/chromium/brave/edge) with --remote-debugging-port"
+  ],
+  "install": {
+    "mode": "urirun-extra",
+    "pipSpec": "urirun-connector-webnode @ git+https://github.com/if-uri/urirun-connector-webnode.git@v0.1.0"
+  },
+  "provenance": "community",
+  "publisher": {
+    "name": "if-uri",
+    "url": "https://ifuri.com",
+    "github": "https://github.com/if-uri"
+  },
+  "docsUrl": "https://github.com/if-uri/urirun-connector-webnode",
+  "keywords": [
+    "webnode",
+    "browser",
+    "cdp",
+    "devtools",
+    "automation",
+    "page",
+    "connector"
+  ],
+  "routes": [
+    "webnode://browser/session/command/launch",
+    "webnode://browser/session/query/status",
+    "webnode://browser/tabs/query/list",
+    "webnode://browser/tab/command/open",
+    "webnode://browser/tab/command/close",
+    "webnode://browser/session/command/stop",
+    "webnode://page/command/navigate",
+    "webnode://page/query/eval",
+    "webnode://page/query/dom",
+    "webnode://page/query/text",
+    "webnode://page/query/screenshot",
+    "webnode://page/command/click",
+    "webnode://page/command/type"
+  ],
+  "uriSchemes": [
+    "webnode"
+  ],
+  "adapterKinds": [
+    "local-function"
+  ]
+}
