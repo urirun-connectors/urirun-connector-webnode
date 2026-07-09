@@ -45,12 +45,14 @@ from typing import Any
 
 import urirun
 
+from . import _urirun_compat
+
 CONNECTOR_ID = "webnode"
 # Two scopes share one connector id (one handler registry): the URI target encodes
 # the debugging mode — "browser" for whole-browser control, "page" for a single tab.
-BROWSER = urirun.connector(CONNECTOR_ID, scheme="webnode", target="browser",
+BROWSER = _urirun_compat.connector(CONNECTOR_ID, scheme="webnode", target="browser",
                            meta={"label": "Whole browser (all tabs)"})
-PAGE = urirun.connector(CONNECTOR_ID, scheme="webnode", target="page",
+PAGE = _urirun_compat.connector(CONNECTOR_ID, scheme="webnode", target="page",
                         meta={"label": "Single page (one tab)"})
 
 _CHROME_BINS = (
@@ -460,15 +462,34 @@ def urirun_bindings() -> dict[str, Any]:
     """Serializable v2 bindings (entry point: urirun.bindings)."""
     return BROWSER.bindings()
 
+@BROWSER.handler("webnode://host/doctor/query/report", isolated=True, meta={"label": "Connector readiness report"})
+def doctor() -> dict[str, Any]:
+    """Return a safe, read-only connector readiness report for CI smoke tests."""
+    return {
+        "ok": True,
+        "connector": CONNECTOR_ID,
+        "version": _connector_version(),
+        "status": "ready",
+    }
+
+
+def _connector_version() -> str:
+    try:
+        from importlib.metadata import version
+
+        return version("urirun-connector-webnode")
+    except Exception:
+        return "0.1.0"
+
 
 def connector_manifest() -> dict[str, Any]:
     """Full manifest: prose + routes derived from handlers."""
-    return BROWSER.manifest(urirun.load_manifest(__package__))
+    return BROWSER.manifest(_urirun_compat.load_manifest(__package__))
 
 
 def main(argv: list[str] | None = None) -> int:
     """Console-script entry point."""
-    return BROWSER.cli(argv, manifest_prose=urirun.load_manifest(__package__))
+    return BROWSER.cli(argv, manifest_prose=_urirun_compat.load_manifest(__package__))
 
 
 if __name__ == "__main__":
