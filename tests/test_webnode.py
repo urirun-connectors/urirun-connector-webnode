@@ -33,10 +33,11 @@ R_TEXT = "webnode://page/query/text"
 R_SHOT = "webnode://page/query/screenshot"
 R_CLICK = "webnode://page/command/click"
 R_TYPE = "webnode://page/command/type"
+R_DOCTOR = "webnode://host/doctor/query/report"
 
 ALL_ROUTES = {
     R_LAUNCH, R_STATUS, R_TABS, R_TAB_OPEN, R_TAB_CLOSE, R_STOP,
-    R_NAV, R_EVAL, R_DOM, R_TEXT, R_SHOT, R_CLICK, R_TYPE,
+    R_NAV, R_EVAL, R_DOM, R_TEXT, R_SHOT, R_CLICK, R_TYPE, R_DOCTOR,
 }
 
 

@@ -5,22 +5,46 @@
       "effect": "command",
       "reversible": true,
       "inverseRoute": "session/command/stop",
-      "inp": { "browser": "?str", "url": "?str", "headless": "?bool" },
-      "out": {
-        "connector": "const:webnode", "action": "const:browser_launch",
-        "pid": "int", "debugPort": "int", "browser": "str", "url": "str",
-        "headless": "bool", "hint": "str"
+      "inp": {
+        "browser": "?str",
+        "url": "?str",
+        "headless": "?bool"
       },
-      "errors": ["precondition-unmet", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:browser_launch",
+        "pid": "int",
+        "debugPort": "int",
+        "browser": "str",
+        "url": "str",
+        "headless": "bool",
+        "hint": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "url": "about:blank", "headless": true },
+          "payload": {
+            "url": "about:blank",
+            "headless": true
+          },
           "result": {
-            "ok": true, "connector": "webnode", "action": "browser_launch",
-            "pid": 1234, "debugPort": 9222, "browser": "/usr/bin/chromium",
-            "url": "about:blank", "headless": true,
+            "ok": true,
+            "connector": "webnode",
+            "action": "browser_launch",
+            "pid": 1234,
+            "debugPort": 9222,
+            "browser": "/usr/bin/chromium",
+            "url": "about:blank",
+            "headless": true,
             "hint": "webnode ready on http://127.0.0.1:9222",
-            "inverse": { "args": { "pid": 1234 } }
+            "inverse": {
+              "args": {
+                "pid": 1234
+              }
+            }
           }
         }
       ]
@@ -30,19 +54,34 @@
       "effect": "command",
       "reversible": true,
       "inverseRoute": "session/command/launch",
-      "inp": { "pid": "int" },
-      "out": {
-        "connector": "const:webnode", "action": "const:browser_stop",
-        "pid": "int", "stopped": "?bool", "alreadyStopped": "?bool"
+      "inp": {
+        "pid": "int"
       },
-      "errors": ["precondition-unmet", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:browser_stop",
+        "pid": "int",
+        "stopped": "?bool",
+        "alreadyStopped": "?bool"
+      },
+      "errors": [
+        "precondition-unmet",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "pid": 1234 },
+          "payload": {
+            "pid": 1234
+          },
           "result": {
-            "ok": true, "connector": "webnode", "action": "browser_stop",
-            "pid": 1234, "stopped": true,
-            "inverse": { "args": {} }
+            "ok": true,
+            "connector": "webnode",
+            "action": "browser_stop",
+            "pid": 1234,
+            "stopped": true,
+            "inverse": {
+              "args": {}
+            }
           }
         }
       ]
@@ -53,17 +92,25 @@
       "reversible": false,
       "inp": {},
       "out": {
-        "connector": "const:webnode", "reachable": "bool", "endpoint": "str",
-        "error": "?str", "browser": "?str", "protocolVersion": "?str",
-        "userAgent": "?str", "pageCount": "?int"
+        "connector": "const:webnode",
+        "reachable": "bool",
+        "endpoint": "str",
+        "error": "?str",
+        "browser": "?str",
+        "protocolVersion": "?str",
+        "userAgent": "?str",
+        "pageCount": "?int"
       },
       "errors": [],
       "examples": [
         {
           "payload": {},
           "result": {
-            "ok": true, "connector": "webnode", "reachable": false,
-            "endpoint": "http://127.0.0.1:9222", "error": "connection refused"
+            "ok": true,
+            "connector": "webnode",
+            "reachable": false,
+            "endpoint": "http://127.0.0.1:9222",
+            "error": "connection refused"
           }
         }
       ]
@@ -73,12 +120,25 @@
       "effect": "query",
       "reversible": false,
       "inp": {},
-      "out": { "connector": "const:webnode", "tabs": "list", "count": "int", "endpoint": "str" },
-      "errors": ["unreachable"],
+      "out": {
+        "connector": "const:webnode",
+        "tabs": "list",
+        "count": "int",
+        "endpoint": "str"
+      },
+      "errors": [
+        "unreachable"
+      ],
       "examples": [
         {
           "payload": {},
-          "result": { "ok": true, "connector": "webnode", "tabs": [], "count": 0, "endpoint": "http://127.0.0.1:9222" }
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "tabs": [],
+            "count": 0,
+            "endpoint": "http://127.0.0.1:9222"
+          }
         }
       ]
     },
@@ -87,16 +147,36 @@
       "effect": "command",
       "reversible": true,
       "inverseRoute": "tab/command/close",
-      "inp": { "url": "?str" },
-      "out": { "connector": "const:webnode", "action": "const:tab_open", "id": "?str", "url": "str", "title": "?str" },
-      "errors": ["unreachable"],
+      "inp": {
+        "url": "?str"
+      },
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:tab_open",
+        "id": "?str",
+        "url": "str",
+        "title": "?str"
+      },
+      "errors": [
+        "unreachable"
+      ],
       "examples": [
         {
-          "payload": { "url": "https://example.com" },
+          "payload": {
+            "url": "https://example.com"
+          },
           "result": {
-            "ok": true, "connector": "webnode", "action": "tab_open",
-            "id": "TAB1", "url": "https://example.com", "title": "Example",
-            "inverse": { "args": { "target": "TAB1" } }
+            "ok": true,
+            "connector": "webnode",
+            "action": "tab_open",
+            "id": "TAB1",
+            "url": "https://example.com",
+            "title": "Example",
+            "inverse": {
+              "args": {
+                "target": "TAB1"
+              }
+            }
           }
         }
       ]
@@ -106,16 +186,33 @@
       "effect": "command",
       "reversible": true,
       "inverseRoute": "tab/command/open",
-      "inp": { "target": "str" },
-      "out": { "connector": "const:webnode", "action": "const:tab_close", "target": "str", "result": "str" },
-      "errors": ["precondition-unmet", "unreachable"],
+      "inp": {
+        "target": "str"
+      },
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:tab_close",
+        "target": "str",
+        "result": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "unreachable"
+      ],
       "examples": [
         {
-          "payload": { "target": "TAB1" },
+          "payload": {
+            "target": "TAB1"
+          },
           "result": {
-            "ok": true, "connector": "webnode", "action": "tab_close",
-            "target": "TAB1", "result": "Target is closing",
-            "inverse": { "args": {} }
+            "ok": true,
+            "connector": "webnode",
+            "action": "tab_close",
+            "target": "TAB1",
+            "result": "Target is closing",
+            "inverse": {
+              "args": {}
+            }
           }
         }
       ]
@@ -124,13 +221,35 @@
       "version": "v1",
       "effect": "command",
       "reversible": false,
-      "inp": { "url": "str", "target": "?str" },
-      "out": { "connector": "const:webnode", "action": "const:navigate", "url": "str", "frameId": "?str", "target": "str" },
-      "errors": ["precondition-unmet", "no-node-url", "degraded-backend"],
+      "inp": {
+        "url": "str",
+        "target": "?str"
+      },
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:navigate",
+        "url": "str",
+        "frameId": "?str",
+        "target": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "url": "https://example.com" },
-          "result": { "ok": true, "connector": "webnode", "action": "navigate", "url": "https://example.com", "frameId": "F1", "target": "TAB1" }
+          "payload": {
+            "url": "https://example.com"
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "navigate",
+            "url": "https://example.com",
+            "frameId": "F1",
+            "target": "TAB1"
+          }
         }
       ]
     },
@@ -138,13 +257,33 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "expression": "str", "target": "?str" },
-      "out": { "connector": "const:webnode", "action": "const:eval", "value": "any", "target": "str" },
-      "errors": ["precondition-unmet", "no-node-url", "degraded-backend"],
+      "inp": {
+        "expression": "str",
+        "target": "?str"
+      },
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:eval",
+        "value": "any",
+        "target": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "expression": "document.title" },
-          "result": { "ok": true, "connector": "webnode", "action": "eval", "value": "Example", "target": "TAB1" }
+          "payload": {
+            "expression": "document.title"
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "eval",
+            "value": "Example",
+            "target": "TAB1"
+          }
         }
       ]
     },
@@ -152,16 +291,36 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "max": "?int", "target": "?str" },
-      "out": {
-        "connector": "const:webnode", "action": "const:dom",
-        "html": "str", "length": "int", "truncated": "bool", "target": "str"
+      "inp": {
+        "max": "?int",
+        "target": "?str"
       },
-      "errors": ["no-node-url", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:dom",
+        "html": "str",
+        "length": "int",
+        "truncated": "bool",
+        "target": "str"
+      },
+      "errors": [
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "max": 1000 },
-          "result": { "ok": true, "connector": "webnode", "action": "dom", "html": "<html></html>", "length": 13, "truncated": false, "target": "TAB1" }
+          "payload": {
+            "max": 1000
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "dom",
+            "html": "<html></html>",
+            "length": 13,
+            "truncated": false,
+            "target": "TAB1"
+          }
         }
       ]
     },
@@ -169,16 +328,36 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "max": "?int", "target": "?str" },
-      "out": {
-        "connector": "const:webnode", "action": "const:text",
-        "text": "str", "length": "int", "truncated": "bool", "target": "str"
+      "inp": {
+        "max": "?int",
+        "target": "?str"
       },
-      "errors": ["no-node-url", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:text",
+        "text": "str",
+        "length": "int",
+        "truncated": "bool",
+        "target": "str"
+      },
+      "errors": [
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "max": 2000 },
-          "result": { "ok": true, "connector": "webnode", "action": "text", "text": "Example", "length": 7, "truncated": false, "target": "TAB1" }
+          "payload": {
+            "max": 2000
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "text",
+            "text": "Example",
+            "length": 7,
+            "truncated": false,
+            "target": "TAB1"
+          }
         }
       ]
     },
@@ -186,20 +365,38 @@
       "version": "v1",
       "effect": "query",
       "reversible": false,
-      "inp": { "output": "?str", "target": "?str" },
-      "out": {
-        "connector": "const:webnode", "action": "const:screenshot",
-        "output": "str", "bytes": "int", "target": "str",
-        "kind": "const:screenshot", "live": "bool"
+      "inp": {
+        "output": "?str",
+        "target": "?str"
       },
-      "errors": ["precondition-unmet", "no-node-url", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:screenshot",
+        "output": "str",
+        "bytes": "int",
+        "target": "str",
+        "kind": "const:screenshot",
+        "live": "bool"
+      },
+      "errors": [
+        "precondition-unmet",
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "output": "webnode-page.png" },
+          "payload": {
+            "output": "webnode-page.png"
+          },
           "result": {
-            "ok": true, "connector": "webnode", "action": "screenshot",
-            "output": "webnode-page.png", "bytes": 123, "target": "TAB1",
-            "kind": "screenshot", "live": false
+            "ok": true,
+            "connector": "webnode",
+            "action": "screenshot",
+            "output": "webnode-page.png",
+            "bytes": 123,
+            "target": "TAB1",
+            "kind": "screenshot",
+            "live": false
           }
         }
       ]
@@ -208,16 +405,37 @@
       "version": "v1",
       "effect": "command",
       "reversible": false,
-      "inp": { "selector": "str", "target": "?str" },
-      "out": {
-        "connector": "const:webnode", "action": "const:click",
-        "selector": "str", "tag": "?str", "text": "?str", "target": "str"
+      "inp": {
+        "selector": "str",
+        "target": "?str"
       },
-      "errors": ["precondition-unmet", "no-node-url", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:click",
+        "selector": "str",
+        "tag": "?str",
+        "text": "?str",
+        "target": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "selector": "button" },
-          "result": { "ok": true, "connector": "webnode", "action": "click", "selector": "button", "tag": "BUTTON", "text": "Post", "target": "TAB1" }
+          "payload": {
+            "selector": "button"
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "click",
+            "selector": "button",
+            "tag": "BUTTON",
+            "text": "Post",
+            "target": "TAB1"
+          }
         }
       ]
     },
@@ -225,16 +443,62 @@
       "version": "v1",
       "effect": "command",
       "reversible": false,
-      "inp": { "selector": "str", "text": "?str", "target": "?str" },
-      "out": {
-        "connector": "const:webnode", "action": "const:type",
-        "selector": "str", "length": "int", "tag": "?str", "target": "str"
+      "inp": {
+        "selector": "str",
+        "text": "?str",
+        "target": "?str"
       },
-      "errors": ["precondition-unmet", "no-node-url", "degraded-backend"],
+      "out": {
+        "connector": "const:webnode",
+        "action": "const:type",
+        "selector": "str",
+        "length": "int",
+        "tag": "?str",
+        "target": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "no-node-url",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "selector": "textarea", "text": "hello" },
-          "result": { "ok": true, "connector": "webnode", "action": "type", "selector": "textarea", "length": 5, "tag": "TEXTAREA", "target": "TAB1" }
+          "payload": {
+            "selector": "textarea",
+            "text": "hello"
+          },
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "action": "type",
+            "selector": "textarea",
+            "length": 5,
+            "tag": "TEXTAREA",
+            "target": "TAB1"
+          }
+        }
+      ]
+    },
+    "doctor/query/report": {
+      "version": "v1",
+      "effect": "query",
+      "reversible": false,
+      "inp": {},
+      "out": {
+        "connector": "str",
+        "version": "str",
+        "status": "str"
+      },
+      "errors": [],
+      "examples": [
+        {
+          "payload": {},
+          "result": {
+            "ok": true,
+            "connector": "webnode",
+            "version": "0.1.0",
+            "status": "ready"
+          }
         }
       ]
     }

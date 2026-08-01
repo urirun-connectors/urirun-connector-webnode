@@ -42,18 +42,19 @@
   ],
   "routes": [
     "webnode://browser/session/command/launch",
-    "webnode://browser/session/query/status",
-    "webnode://browser/tabs/query/list",
-    "webnode://browser/tab/command/open",
-    "webnode://browser/tab/command/close",
     "webnode://browser/session/command/stop",
-    "webnode://page/command/navigate",
-    "webnode://page/query/eval",
-    "webnode://page/query/dom",
-    "webnode://page/query/text",
-    "webnode://page/query/screenshot",
+    "webnode://browser/session/query/status",
+    "webnode://browser/tab/command/close",
+    "webnode://browser/tab/command/open",
+    "webnode://browser/tabs/query/list",
+    "webnode://host/doctor/query/report",
     "webnode://page/command/click",
-    "webnode://page/command/type"
+    "webnode://page/command/navigate",
+    "webnode://page/command/type",
+    "webnode://page/query/dom",
+    "webnode://page/query/eval",
+    "webnode://page/query/screenshot",
+    "webnode://page/query/text"
   ],
   "uriSchemes": [
     "webnode"
