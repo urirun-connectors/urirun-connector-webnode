@@ -1,0 +1,182 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://browser/session/command/launch",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/session/command/launch"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://browser/session/command/stop",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/session/command/stop"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://browser/session/query/status",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/session/query/status"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://browser/tab/command/close",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/tab/command/close"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://browser/tab/command/open",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/tab/command/open"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://browser/tabs/query/list",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://browser/tabs/query/list"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://host/doctor/query/report",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://page/command/click",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/command/click"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://page/command/navigate",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/command/navigate"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "write"
+      ],
+      "id": "webnode://page/command/type",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/command/type"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://page/query/dom",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/query/dom"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://page/query/eval",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/query/eval"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://page/query/screenshot",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/query/screenshot"
+    },
+    {
+      "content_sha256": "sha256:964456d5ba9e596f6fe6b072fb1da5d87fa9c5014ec8d3ec4d19b6823728e9e6",
+      "effects": [
+        "read"
+      ],
+      "id": "webnode://page/query/text",
+      "scheme": "webnode",
+      "source_id": "WEBNODE_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_webnode/connector.manifest.json",
+      "uri": "webnode://page/query/text"
+    }
+  ],
+  "entry_count": 14,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "WEBNODE_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_webnode/connector.registry.policy",
+  "spec_sha256": "sha256:cc3c661c24124e2ebf9a80f70c9a360ba9207a6d9a9d73efcce58557a67a133b",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}

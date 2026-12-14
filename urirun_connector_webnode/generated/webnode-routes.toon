@@ -1,0 +1,16 @@
+# wellmanifest.registry/toon@1 projection=WEBNODE_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[14]{id,uri,source_kind,effects}:
+  webnode://browser/session/command/launch,webnode://browser/session/command/launch,connector,write
+  webnode://browser/session/command/stop,webnode://browser/session/command/stop,connector,write
+  webnode://browser/session/query/status,webnode://browser/session/query/status,connector,read
+  webnode://browser/tab/command/close,webnode://browser/tab/command/close,connector,write
+  webnode://browser/tab/command/open,webnode://browser/tab/command/open,connector,write
+  webnode://browser/tabs/query/list,webnode://browser/tabs/query/list,connector,read
+  webnode://host/doctor/query/report,webnode://host/doctor/query/report,connector,read
+  webnode://page/command/click,webnode://page/command/click,connector,write
+  webnode://page/command/navigate,webnode://page/command/navigate,connector,write
+  webnode://page/command/type,webnode://page/command/type,connector,write
+  webnode://page/query/dom,webnode://page/query/dom,connector,read
+  webnode://page/query/eval,webnode://page/query/eval,connector,read
+  webnode://page/query/screenshot,webnode://page/query/screenshot,connector,read
+  webnode://page/query/text,webnode://page/query/text,connector,read
